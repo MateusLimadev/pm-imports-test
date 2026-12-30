@@ -1,0 +1,39 @@
+.options {
+  display: grid;
+  gap: 16px;
+}
+
+.values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.values button {
+  min-width: 52px;
+  min-height: 46px;
+  padding: 8px 16px;
+  border: 1px solid #8a4a33;
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.values button:hover:not(:disabled) {
+  border-color: var(--ember);
+}
+
+.values button[aria-pressed='true'] {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--text-on-fire);
+}
+
+.values button:disabled {
+  border-style: dashed;
+  border-color: var(--line);
+  color: var(--text-muted);
+  text-decoration: line-through;
+}

@@ -1,0 +1,16 @@
+.region {
+  position: fixed;
+  inset: auto 16px 20px;
+  z-index: 30;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 12px 20px;
+  border-radius: var(--radius-small);
+  background: var(--gold);
+  color: var(--text-on-fire);
+  font-weight: 700;
+}

@@ -1,0 +1,36 @@
+.catalog,
+.offers {
+  display: grid;
+  gap: 20px;
+  max-width: calc(var(--content) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: clamp(32px, 5vw, 64px) var(--gutter);
+}
+
+.offers {
+  padding-bottom: 0;
+}
+
+.offers h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.offers h2 svg {
+  flex: none;
+  color: var(--flame);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}

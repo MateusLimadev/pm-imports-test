@@ -1,0 +1,36 @@
+.full {
+  width: 100%;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 48px;
+  gap: 8px;
+}
+
+.actions button {
+  padding-inline: 6px;
+}
+
+.inCart {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .actions button:first-child svg {
+    display: none;
+  }
+
+  .inCart {
+    justify-content: center;
+  }
+
+  .inCart > span {
+    display: none;
+  }
+}

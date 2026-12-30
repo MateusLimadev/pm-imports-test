@@ -1,0 +1,58 @@
+.editor {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: start;
+  gap: 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Alinha com o campo, que tem o rótulo acima. */
+.current,
+.editor > button {
+  margin-top: 31px;
+}
+
+.current {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  color: var(--ember);
+}
+
+.icons {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 8px;
+}
+
+.icons button {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--ember);
+}
+
+.icons button:hover {
+  border-color: var(--ember);
+}
+
+.icons button[aria-pressed='true'] {
+  background: var(--gold);
+  color: var(--text-on-fire);
+}
+
+@media (max-width: 480px) {
+  .editor {
+    grid-template-columns: 36px 1fr;
+  }
+
+  .editor > button {
+    grid-column: 2;
+    margin-top: 0;
+  }
+}

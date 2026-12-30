@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<defs>
+<radialGradient id="bg" cx=".5" cy=".95" r=".95"><stop offset="0" stop-color="#8f2206"/><stop offset=".45" stop-color="#3a1109"/><stop offset="1" stop-color="#150907"/></radialGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a4a45"/><stop offset="1" stop-color="#1c1412"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2efec"/><stop offset=".5" stop-color="#9b928e"/><stop offset="1" stop-color="#5b514d"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#e79a2b"/><stop offset="1" stop-color="#8a4a0f"/></linearGradient>
+<linearGradient id="fire" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d42a05"/><stop offset="1" stop-color="#ffb52e"/></linearGradient>
+</defs>
+<rect width="600" height="600" fill="url(#bg)"/>
+<ellipse cx="300" cy="505" rx="190" ry="20" fill="#0b0403" opacity=".65"/>
+<path d="M150 350V300a150 150 0 0 1 300 0v50" fill="none" stroke="url(#steel)" stroke-width="26"/><path d="M172 290a130 130 0 0 1 256 0" fill="none" stroke="url(#dark)" stroke-width="26"/>
+<rect x="112" y="320" width="86" height="165" rx="40" fill="url(#dark)"/><rect x="402" y="320" width="86" height="165" rx="40" fill="url(#dark)"/><rect x="180" y="332" width="34" height="140" rx="17" fill="url(#fire)"/><rect x="386" y="332" width="34" height="140" rx="17" fill="url(#fire)"/><path d="M130 365v70" stroke="#a08f88" stroke-width="5" stroke-linecap="round"/>
+</svg>

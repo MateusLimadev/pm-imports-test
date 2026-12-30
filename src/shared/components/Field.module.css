@@ -1,0 +1,39 @@
+.field {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+
+.label {
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #7a4938;
+  border-radius: var(--radius-small);
+  background: var(--coal);
+}
+
+.field textarea {
+  min-height: 104px;
+  resize: vertical;
+}
+
+.field[data-invalid='true'] :is(input, select, textarea) {
+  border-color: var(--danger);
+}
+
+.hint,
+.error {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.error {
+  color: var(--danger);
+}

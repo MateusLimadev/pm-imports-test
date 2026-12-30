@@ -1,0 +1,15 @@
+.form {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  max-width: 720px;
+}
+
+.form > p {
+  color: var(--text-muted);
+}
+
+.form > ul {
+  width: 100%;
+  border-top: 1px solid var(--line);
+}

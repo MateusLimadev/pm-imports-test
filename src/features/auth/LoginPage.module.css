@@ -1,0 +1,37 @@
+.page {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 32px;
+  min-height: 100svh;
+  padding: 24px var(--gutter);
+  background: radial-gradient(70% 50% at 30% 100%, #a8150880, transparent), var(--coal);
+}
+
+.page > img {
+  height: auto;
+}
+
+.form {
+  display: grid;
+  gap: 18px;
+  width: min(100%, 400px);
+}
+
+.form a {
+  justify-self: center;
+  padding: 10px;
+}
+
+@media (max-width: 760px) {
+  .page {
+    grid-template-columns: 1fr;
+    align-content: center;
+    justify-items: center;
+    gap: 0;
+  }
+
+  .page > img {
+    width: 260px;
+  }
+}

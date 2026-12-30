@@ -1,0 +1,144 @@
+/* Tokens do tema: para mudar as cores da loja, altere apenas este bloco. */
+:root {
+  color-scheme: dark;
+
+  --coal: #0b0605;
+  --surface: #180d0a;
+  --surface-raised: #24130e;
+  --line: #43241a;
+
+  --blood: #a81508;
+  --flame: #f2450c;
+  --ember: #ff8a1f;
+  --gold: #ffc247;
+
+  --text: #f9eee5;
+  --text-muted: #c9ada0;
+  --text-on-fire: #1c0803;
+  --danger: #ff8370;
+  --success: #ffc247;
+
+  --fire: linear-gradient(to top, #f2450c, #ffb02e);
+
+  --font-display: 'Saira Variable', 'Arial Black', sans-serif;
+  --font-body: 'Figtree Variable', system-ui, sans-serif;
+
+  /* Cantos chanfrados em diagonal; viram arredondados onde não há corner-shape. */
+  --radius: 20px 0;
+  --radius-small: 11px 0;
+  --gutter: max(5vw, 16px);
+  --content: 1240px;
+  --header-height: 81px;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --header-height: 71px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+  corner-shape: bevel;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  margin: 0;
+  background: var(--coal);
+  color: var(--text);
+  font: 16px/1.55 var(--font-body);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-stretch: 120%;
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+h3 {
+  font-size: 1.05rem;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

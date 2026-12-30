@@ -1,0 +1,28 @@
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  border: 1px solid #7a4938;
+  border-radius: var(--radius-small);
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--gold);
+}
+
+.stepper button:disabled {
+  color: #7a5a4e;
+}
+
+.stepper output {
+  min-width: 2.2ch;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,39 @@
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: 24px clamp(24px, 4vw, 48px);
+}
+
+.form h1,
+.preview {
+  grid-column: 1 / -1;
+}
+
+.preview > h2 {
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+}
+
+.fields {
+  display: grid;
+  gap: 20px;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-weight: 600;
+}
+
+.submit {
+  justify-self: start;
+}
+
+@media (max-width: 760px) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,20 @@
+.badge {
+  width: max-content;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: #3b1a0c;
+  color: var(--gold);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge[data-status='low'] {
+  background: var(--flame);
+  color: var(--text-on-fire);
+}
+
+.badge[data-status='soldOut'] {
+  background: #4a4340;
+  color: #fff;
+}

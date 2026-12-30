@@ -1,0 +1,42 @@
+.summary {
+  display: grid;
+  gap: 16px;
+  padding: 22px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.summary h2 {
+  font-size: 1.3rem;
+}
+
+.summary ul {
+  display: grid;
+  gap: 10px;
+}
+
+.summary li,
+.total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.summary li span:last-child {
+  flex: none;
+}
+
+.total {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.total strong {
+  color: var(--gold);
+  font: 700 1.6rem/1.2 var(--font-display);
+}
+
+.note {
+  color: var(--text-muted);
+}

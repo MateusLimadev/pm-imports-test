@@ -1,0 +1,45 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: filter 0.15s;
+}
+
+.button:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+.button:disabled {
+  background: var(--surface-raised);
+  color: var(--text-muted);
+}
+
+.button svg {
+  flex: none;
+}
+
+.fire {
+  background: var(--fire);
+  color: var(--text-on-fire);
+}
+
+.outline {
+  border-color: #8a4a33;
+  background: transparent;
+  color: var(--text);
+}
+
+.danger {
+  background: var(--blood);
+  color: #fff;
+}

@@ -1,0 +1,50 @@
+.banner {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: linear-gradient(100deg, #7d0f05 35%, #f2450c);
+}
+
+.text {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 14px;
+  padding: clamp(24px, 4vw, 48px);
+}
+
+.text h2 {
+  max-width: 18ch;
+  font-size: clamp(1.7rem, 3.6vw, 2.9rem);
+  font-style: italic;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.text p {
+  max-width: 46ch;
+  font-size: 1.1rem;
+  white-space: pre-line;
+}
+
+.banner img {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  max-height: 400px;
+  object-fit: cover;
+}
+
+@media (max-width: 700px) {
+  .banner {
+    grid-auto-flow: row;
+  }
+
+  .banner img {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+}

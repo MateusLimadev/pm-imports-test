@@ -1,0 +1,88 @@
+.row {
+  display: grid;
+  grid-template-columns: 84px 1fr auto auto auto;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.row > :first-child {
+  border-radius: var(--radius-small);
+}
+
+.name {
+  display: grid;
+  gap: 4px;
+}
+
+.name h2 {
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.name p {
+  color: var(--text-muted);
+}
+
+.name strong {
+  color: var(--gold);
+}
+
+.control {
+  display: grid;
+  gap: 4px;
+}
+
+.control > span {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.variants {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.variants:hover {
+  color: var(--gold);
+}
+
+.actions {
+  display: flex;
+}
+
+.actions > * {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+}
+
+.actions > :hover {
+  color: var(--gold);
+}
+
+@media (max-width: 760px) {
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .row > :first-child {
+    width: 84px;
+  }
+
+  .name {
+    flex: 1 0 calc(100% - 108px);
+  }
+
+  .actions {
+    align-self: end;
+    margin-left: auto;
+  }
+}

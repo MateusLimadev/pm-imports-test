@@ -1,0 +1,31 @@
+.band {
+  padding: clamp(36px, 5vw, 64px) var(--gutter);
+  background: linear-gradient(to top, #d5370a, #8f1206);
+}
+
+.content {
+  display: grid;
+  gap: 28px;
+  max-width: var(--content);
+  margin-inline: auto;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 28px 40px;
+}
+
+.steps li {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.steps svg {
+  color: var(--gold);
+}
+
+.steps h3 {
+  font-size: 1.25rem;
+}

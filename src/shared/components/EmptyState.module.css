@@ -1,0 +1,14 @@
+.empty {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 14px;
+  min-height: 320px;
+  padding: 40px var(--gutter);
+  text-align: center;
+}
+
+.empty p {
+  max-width: 46ch;
+  color: var(--text-muted);
+}

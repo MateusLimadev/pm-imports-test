@@ -1,0 +1,17 @@
+.previous {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-bottom: 4px;
+  color: var(--text-muted);
+  font: 500 0.95rem/1.3 var(--font-body);
+}
+
+.discount {
+  padding: 2px 8px;
+  border-radius: 6px 0;
+  background: var(--fire);
+  color: var(--text-on-fire);
+  font-weight: 800;
+}

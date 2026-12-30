@@ -1,0 +1,33 @@
+.bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px var(--gutter) max(10px, env(safe-area-inset-bottom));
+  border-top: 2px solid var(--flame);
+  background: var(--surface-raised);
+}
+
+.bar button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  min-height: 46px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.bar strong {
+  color: var(--gold);
+  font: 700 1.35rem/1.2 var(--font-display);
+}
+
+.bar a {
+  flex: none;
+}

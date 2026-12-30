@@ -1,0 +1,33 @@
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 1.5fr;
+  gap: 16px 24px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.summary div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.summary dt {
+  color: var(--text-muted);
+}
+
+.summary dd {
+  color: var(--gold);
+  font: 700 1.7rem/1.2 var(--font-display);
+}
+
+@media (max-width: 680px) {
+  .summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .summary dd {
+    font-size: 1.35rem;
+  }
+}

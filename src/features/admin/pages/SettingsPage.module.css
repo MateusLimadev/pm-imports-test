@@ -1,0 +1,10 @@
+.form {
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+  max-width: 520px;
+}
+
+.form label {
+  width: 100%;
+}

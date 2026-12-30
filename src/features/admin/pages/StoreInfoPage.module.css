@@ -1,0 +1,51 @@
+.form {
+  display: grid;
+  gap: 22px;
+  max-width: 860px;
+}
+
+.form > p {
+  color: var(--text-muted);
+}
+
+.form h2 {
+  margin-top: 12px;
+  font-size: 1.35rem;
+}
+
+.policies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 20px;
+}
+
+.faqs li {
+  display: grid;
+  grid-template-columns: 1fr 44px;
+  align-items: end;
+  gap: 12px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.faqs li > :last-child {
+  grid-column: 1 / -1;
+}
+
+.faqs button {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  border: 0;
+  background: none;
+}
+
+.faqs button:hover {
+  color: var(--danger);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

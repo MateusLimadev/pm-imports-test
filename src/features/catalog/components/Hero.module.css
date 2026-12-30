@@ -1,0 +1,72 @@
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: min(540px, 68svh);
+  overflow: hidden;
+  padding: 32px var(--gutter);
+  background: radial-gradient(70% 60% at 72% 100%, #a81508b3, transparent), var(--coal);
+}
+
+/* Piso em grade, em perspectiva, iluminado pelo fogo. */
+.floor {
+  position: absolute;
+  inset: 62% -40% -30%;
+  background:
+    repeating-linear-gradient(to right, #ff8a1f 0 2px, transparent 2px 72px),
+    repeating-linear-gradient(to bottom, #ff8a1f 0 2px, transparent 2px 48px);
+  mask-image: linear-gradient(to bottom, transparent, #000 60%);
+  opacity: 0.45;
+  transform: perspective(420px) rotateX(58deg);
+  transform-origin: top;
+}
+
+.phoenix {
+  position: absolute;
+  top: 50%;
+  right: max(0px, calc(50vw - 690px));
+  width: min(56vw, 700px);
+  translate: 0 -50%;
+}
+
+.text {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  width: min(44%, 540px);
+  margin-left: max(0px, calc((100vw - var(--content)) / 2 - var(--gutter)));
+}
+
+.text h1 {
+  font-size: clamp(2.5rem, 5.6vw, 4.6rem);
+  font-stretch: 125%;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 0.98;
+}
+
+.text p {
+  max-width: 34ch;
+  font-size: 1.15rem;
+}
+
+@media (max-width: 860px) {
+  .hero {
+    min-height: 0;
+    padding-block: 0 24px;
+  }
+
+  .phoenix {
+    position: static;
+    width: min(100%, 400px);
+    margin: 0 auto -40px;
+    translate: none;
+  }
+
+  .text {
+    gap: 12px;
+    width: 100%;
+    margin-left: 0;
+  }
+}

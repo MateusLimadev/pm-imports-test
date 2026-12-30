@@ -1,0 +1,19 @@
+.page {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: start;
+  gap: 24px clamp(24px, 5vw, 56px);
+  max-width: 1100px;
+  margin-inline: auto;
+  padding: 36px max(var(--gutter), 16px) 64px;
+}
+
+.page h1 {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 760px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+}
