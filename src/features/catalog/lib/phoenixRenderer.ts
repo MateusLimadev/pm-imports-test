@@ -58,6 +58,13 @@ float visibility(vec2 p) {
 }
 
 void main() {
+  // Margem vazia do canvas: evita calcular o fogo onde não há nada.
+  vec2 outside = abs(vArt - 0.5);
+  if (max(outside.x, outside.y) > 0.54) {
+    color = vec4(0.0);
+    return;
+  }
+
   // Zero no peito e na cabeça, que ficam firmes; cresce até a ponta das penas.
   float reach = smoothstep(0.12, 0.55, abs(vArt.x - CHEST.x));
   float tail = smoothstep(0.7, 1.0, vArt.y);
