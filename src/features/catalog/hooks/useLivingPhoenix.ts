@@ -1,30 +1,29 @@
 import { useEffect, useRef } from 'react'
 import { createPhoenixRenderer, type PhoenixRenderer } from '../lib/phoenixRenderer'
-import { getWingFold } from '../lib/wingFold'
 
-/** Quanto maior, mais rápido as asas acompanham a rolagem. */
-const FOLLOW_SPEED = 7
+/** Tempo até o movimento chegar à força total, para não começar de repente. */
+const WARM_UP_SECONDS = 2.5
 const MAX_PIXEL_RATIO = 1.5
 
 /**
- * Dá movimento às asas da fênix. Sem WebGL, ou quando o usuário prefere menos
- * movimento, fica a imagem parada.
+ * Anima a fênix como fogo. Sem WebGL, ou quando o usuário prefere menos movimento,
+ * fica a imagem parada.
  */
-export function usePhoenixWings() {
-  const frameRef = useRef<HTMLDivElement>(null)
+export function useLivingPhoenix() {
+  const containerRef = useRef<HTMLDivElement>(null)
   const imageRef = useRef<HTMLImageElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
-    const container = frameRef.current
+    const container = containerRef.current
     const image = imageRef.current
     const canvas = canvasRef.current
     if (!container || !image || !canvas) return
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     let renderer: PhoenixRenderer | null = null
-    let scrolled = 0
-    let secondsVisible = 0
+    /** Só avança com a fênix visível, para ela continuar de onde parou. */
+    let elapsed = 0
     let previousTime = 0
     let frame = 0
     let isDisposed = false
@@ -36,18 +35,13 @@ export function usePhoenixWings() {
     }
 
     const render = (now: number) => {
-      const seconds = Math.min((now - previousTime) / 1000, 0.05)
+      elapsed += Math.min((now - previousTime) / 1000, 0.05)
       previousTime = now
-      secondsVisible += seconds
-
-      const target = window.scrollY / container.offsetHeight
-      scrolled += (target - scrolled) * (1 - Math.exp(-FOLLOW_SPEED * seconds))
-      renderer?.draw(getWingFold(secondsVisible, scrolled), now / 1000)
+      renderer?.draw(elapsed, Math.min(1, elapsed / WARM_UP_SECONDS))
       frame = requestAnimationFrame(render)
     }
 
     const resizeObserver = new ResizeObserver(resize)
-    // Só desenha enquanto a fênix está visível.
     const visibilityObserver = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(frame)
       if (!entry.isIntersecting) return
@@ -82,5 +76,5 @@ export function usePhoenixWings() {
     }
   }, [])
 
-  return { frameRef, imageRef, canvasRef }
+  return { containerRef, imageRef, canvasRef }
 }

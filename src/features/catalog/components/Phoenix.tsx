@@ -1,13 +1,13 @@
 import phoenix from '@/assets/brand/phoenix.webp'
-import { usePhoenixWings } from '../hooks/usePhoenixWings'
+import { useLivingPhoenix } from '../hooks/useLivingPhoenix'
 import styles from './Phoenix.module.css'
 
 /** Mascote do banner. Ocupa a largura do elemento em que é colocada. */
 export function Phoenix() {
-  const { frameRef, imageRef, canvasRef } = usePhoenixWings()
+  const { containerRef, imageRef, canvasRef } = useLivingPhoenix()
 
   return (
-    <div ref={frameRef} className={styles.phoenix}>
+    <div ref={containerRef} className={styles.phoenix}>
       <img
         ref={imageRef}
         src={phoenix}
