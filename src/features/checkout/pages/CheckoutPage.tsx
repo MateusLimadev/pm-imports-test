@@ -5,6 +5,7 @@ import { useCatalogStore } from '@/features/catalog/store/catalogStore'
 import { useSettingsStore } from '@/features/settings/settingsStore'
 import { Button, ButtonLink } from '@/shared/components/Button'
 import { EmptyState } from '@/shared/components/EmptyState'
+import { openInNewTab } from '@/shared/lib/openInNewTab'
 import { CheckoutForm } from '../components/CheckoutForm'
 import { OrderSummary } from '../components/OrderSummary'
 import { buildOrderMessage, buildWhatsAppUrl, type OrderDetails } from '../lib/whatsappOrder'
@@ -49,8 +50,8 @@ export function CheckoutPage() {
   const sendOrder = (details: OrderDetails) => {
     if (!whatsappNumber) return
     const url = buildWhatsAppUrl(whatsappNumber, buildOrderMessage(lines, details))
-    window.open(url, '_blank', 'noopener')
     setOrderUrl(url)
+    openInNewTab(url)
   }
 
   return (
